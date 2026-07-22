@@ -99,3 +99,57 @@ body {
 .message button:hover {
     background: #c73650;
 }
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: #16213e;
+    padding: 32px;
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    min-width: 280px;
+    border: 2px solid #e94560;
+}
+
+.modal-content img {
+    width: 120px;
+    height: 120px;
+    image-rendering: pixelated;
+}
+
+.modal-content h2 {
+    color: #e94560;
+    margin: 12px 0;
+}
+
+.modal-content p {
+    color: #aaa;
+    margin: 8px 0;
+}
+
+.modal-content button {
+    background: #e94560;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 12px;
+    font-size: 1rem;
+}
+
+.modal-content button:hover {
+    background: #c73650;
+}

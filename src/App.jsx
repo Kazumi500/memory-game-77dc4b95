@@ -10,7 +10,7 @@ export default function App() {
   const [clickedIds, setClickedIds] = useState(new Set());
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0);
-  const [message, setMessage] = useState("");
+  const [lostPokemon, setLostPokemon] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,7 +22,8 @@ export default function App() {
 
   function handleCardClick(id) {
     if (clickedIds.has(id)) {
-      setMessage("Already clicked that! Game over.");
+      const pokemon = cards.find((c) => c.id === id);
+      setLostPokemon(pokemon);
       setScore(0);
       setClickedIds(new Set());
       setCards((prev) => shuffleCards(prev));
@@ -44,7 +45,7 @@ export default function App() {
   function resetGame() {
     setScore(0);
     setClickedIds(new Set());
-    setMessage("");
+    setLostPokemon(null);
     fetchPokemonCards(12).then(setCards);
   }
 
@@ -57,6 +58,10 @@ export default function App() {
       <ScoreBoard score={score} bestScore={bestScore} />
       <GameMessage message={message} onPlayAgain={resetGame} />
       <CardGrid cards={cards} onCardClick={handleCardClick} />
+
+      {lostPokemon && (
+        <Modal pokemon={lostPokemon} score={score} onPlayAgain={resetGame} />
+      )}
     </div>
   );
 }
