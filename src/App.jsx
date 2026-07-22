@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { fetchPokemonCards } from "./api";
 import CardGrid from "./components/CardGrid";
 import ScoreBoard from "./components/ScoreBoard";
-import GameMessage from "./components/GameMessage";
+import Modal from "./components/Modal";
 import "./App.css";
 
 export default function App() {
@@ -39,7 +39,7 @@ export default function App() {
     setCards((prev) => shuffleCards(prev));
 
     if (newScore > bestScore) setBestScore(newScore);
-    if (newScore === cards.length) setMessage("You win! All Pokemon remembered! 🎉");
+    if (newScore === cards.length) alert("You win! All Pokemon remembered! 🎉");
   }
 
   function resetGame() {
@@ -56,7 +56,6 @@ export default function App() {
       <h1 className="header">Pokemon Memory Game</h1>
       <p className="subheader">Click each Pokemon once. Don't repeat!</p>
       <ScoreBoard score={score} bestScore={bestScore} />
-      <GameMessage message={message} onPlayAgain={resetGame} />
       <CardGrid cards={cards} onCardClick={handleCardClick} />
 
       {lostPokemon && (
