@@ -3,6 +3,7 @@ import { fetchPokemonCards } from "./api";
 import CardGrid from "./components/CardGrid";
 import ScoreBoard from "./components/ScoreBoard";
 import Modal from "./components/Modal";
+import WinModal from "./components/WinModal";
 import "./App.css";
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
   const [score, setScore] = useState(0);
   const [bestScore, setBestScore] = useState(0);
   const [lostPokemon, setLostPokemon] = useState(null);
+  const [won, setWon] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -40,13 +42,14 @@ export default function App() {
     setCards((prev) => shuffleCards(prev));
 
     if (newScore > bestScore) setBestScore(newScore);
-    if (newScore === cards.length) alert("You win! All Pokemon remembered! 🎉");
+    if (newScore === cards.length) setWon(true);
   }
 
   function resetGame() {
     setScore(0);
     setClickedIds(new Set());
     setLostPokemon(null);
+    setWon(false);
     fetchPokemonCards(12).then(setCards);
   }
 
@@ -59,6 +62,7 @@ export default function App() {
       <ScoreBoard score={score} bestScore={bestScore} />
       <CardGrid cards={cards} onCardClick={handleCardClick} />
 
+      {won && <WinModal score={score} bestScore={bestScore} onPlayAgain={resetGame} />}
       {lostPokemon && (
         <Modal pokemon={lostPokemon} onPlayAgain={resetGame} />
       )}

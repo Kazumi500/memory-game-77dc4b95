@@ -167,3 +167,11 @@ body {
 .card:focus-within {
     outline: none;
 }
+
+.modal-content.win {
+    border-color: #4ade80;
+}
+
+.modal-content.win h2 {
+    color: #4ade80;
+}
