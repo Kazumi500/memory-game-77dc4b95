@@ -1,7 +1,18 @@
 {
   "name": "memory-game-77dc4b95",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
+  "description": "<div align=\"center\">   <img src=\"./public/logo.svg\" alt=\"PokeMemory Logo\" width=\"280\" />   <h1>PokeMemory</h1>   <p>A fast-paced Pokémon memory card game built with React 19 and Vite, powered by PokéAPI.</p>",
+  "homepage": "https://github.com/Kazumi500/memory-game-77dc4b95#readme",
+  "bugs": {
+    "url": "https://github.com/Kazumi500/memory-game-77dc4b95/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kazumi500/memory-game-77dc4b95.git"
+  },
+  "license": "MIT",
+  "author": "Renjiro Kazuki",
   "type": "module",
   "scripts": {
     "dev": "vite",
