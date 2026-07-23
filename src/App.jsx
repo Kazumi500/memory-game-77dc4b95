@@ -5,6 +5,7 @@ import ScoreBoard from "./components/ScoreBoard";
 import Modal from "./components/Modal";
 import WinModal from "./components/WinModal";
 import "./App.css";
+import Logo from "../public/logo.svg";
 
 export default function App() {
   const [cards, setCards] = useState([]);
@@ -57,7 +58,7 @@ export default function App() {
 
   return (
     <div>
-      <h1 className="header">Pokemon Memory Game</h1>
+      <img src="/logo.svg" alt="PokeMemory" className="logo" />
       <p className="subheader">Click each Pokemon once. Don't repeat!</p>
       <ScoreBoard score={score} bestScore={bestScore} />
       <CardGrid cards={cards} onCardClick={handleCardClick} />

@@ -175,3 +175,10 @@ body {
 .modal-content.win h2 {
     color: #4ade80;
 }
+
+.logo {
+    display: block;
+    margin: 0 auto 8px;
+    max-width: 260px;
+    height: auto;
+}
