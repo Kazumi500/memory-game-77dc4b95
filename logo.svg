@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80">
+  <!-- Pokeball -->
+  <circle cx="40" cy="40" r="34" fill="#e94560" stroke="#1a1a2e" stroke-width="3"/>
+  <rect x="6" y="38" width="68" height="4" fill="#1a1a2e"/>
+  <circle cx="40" cy="40" r="12" fill="white" stroke="#1a1a2e" stroke-width="3"/>
+  <circle cx="40" cy="40" r="6" fill="#1a1a2e"/>
+  <!-- Highlight -->
+  <circle cx="28" cy="28" r="5" fill="rgba(255,255,255,0.3)"/>
+  <!-- Text -->
+  <text x="82" y="50" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="white">Poke</text>
+  <text x="156" y="50" font-family="system-ui, sans-serif" font-size="30" font-weight="bold" fill="#e94560">Memory</text>
+</svg>
