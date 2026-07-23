@@ -5,7 +5,6 @@ import ScoreBoard from "./components/ScoreBoard";
 import Modal from "./components/Modal";
 import WinModal from "./components/WinModal";
 import "./App.css";
-import Logo from "../public/logo.svg";
 
 export default function App() {
   const [cards, setCards] = useState([]);
