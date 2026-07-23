@@ -50,16 +50,11 @@ body {
     background: #16213e;
     border-radius: 12px;
     padding: 16px;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
     text-align: center;
     border: 2px solid transparent;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-    border-color: #e94560;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
 }
 
 .card img {
@@ -152,4 +147,23 @@ body {
 
 .modal-content button:hover {
     background: #c73650;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        border-color: #e94560;
+    }
+}
+
+.card:active {
+    transform: scale(0.96);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card:focus,
+.card:focus-visible,
+.card:focus-within {
+    outline: none;
 }

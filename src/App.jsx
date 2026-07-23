@@ -23,7 +23,8 @@ export default function App() {
   function handleCardClick(id) {
     if (clickedIds.has(id)) {
       const pokemon = cards.find((c) => c.id === id);
-      setLostPokemon(pokemon);
+      const currentScore = score;
+      setLostPokemon({ ...pokemon, score: currentScore });
       setScore(0);
       setClickedIds(new Set());
       setCards((prev) => shuffleCards(prev));
@@ -59,7 +60,7 @@ export default function App() {
       <CardGrid cards={cards} onCardClick={handleCardClick} />
 
       {lostPokemon && (
-        <Modal pokemon={lostPokemon} score={score} onPlayAgain={resetGame} />
+        <Modal pokemon={lostPokemon} onPlayAgain={resetGame} />
       )}
     </div>
   );
